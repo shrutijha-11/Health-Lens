@@ -254,7 +254,7 @@ body {
   position: relative;
   padding: 48px 0 64px;
   background-color: #e8faee;
-  background-image: url("/assets/images/Mint Green Salad Hero Banner.png");
+  background-image: url("../../assets/images/Mint Green Salad Hero Banner.png");
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -1305,7 +1305,7 @@ body {
   position: relative;
   border-radius: 24px;
   background-color: #16a34a;
-  background-image: url("/assets/images/Fresh Green Salad Glow.png");
+  background-image: url("../../assets/images/Fresh Green Salad Glow.png");
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;

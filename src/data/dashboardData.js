@@ -1,3 +1,10 @@
+import breakfastImg from "../../assets/images/breakfast.jpg";
+import lunchImg from "../../assets/images/lunch.jpg";
+import dinnerImg from "../../assets/images/dinner.jpg";
+import snacksImg from "../../assets/images/snacks.jpg";
+import fruitsImg from "../../assets/images/fruits.jpg";
+import proteinImg from "../../assets/images/protein.jpg";
+
 export const FEATURES = [
   {
     title: "Smart Nutrition",
@@ -90,7 +97,7 @@ export const CATEGORIES = [
     title: "Breakfast",
     sub: "Healthy start to your day",
     tag: "320 kcal",
-    img: "/assets/images/breakfast.jpg",
+    img: breakfastImg,
     sample: "Oatmeal Bowl with Berries & Chia (320 kcal • 14g Protein)",
   },
   {
@@ -98,7 +105,7 @@ export const CATEGORIES = [
     title: "Lunch",
     sub: "Balanced & energizing",
     tag: "38g Protein",
-    img: "/assets/images/lunch.jpg",
+    img: lunchImg,
     sample: "Grilled Chicken Quinoa Bowl (450 kcal • 38g Protein)",
   },
   {
@@ -106,7 +113,7 @@ export const CATEGORIES = [
     title: "Dinner",
     sub: "Nutritious & satisfying",
     tag: "490 kcal",
-    img: "/assets/images/dinner.jpg",
+    img: dinnerImg,
     sample: "Herb-Glazed Salmon & Greens (490 kcal • 40g Protein)",
   },
   {
@@ -114,7 +121,7 @@ export const CATEGORIES = [
     title: "Snacks",
     sub: "Smart & healthy bites",
     tag: "190 kcal",
-    img: "/assets/images/snacks.jpg",
+    img: snacksImg,
     sample: "Roasted Almonds & Energy Bites (190 kcal • 7g Protein)",
   },
   {
@@ -122,7 +129,7 @@ export const CATEGORIES = [
     title: "Fruits",
     sub: "Nature's goodness",
     tag: "High Fiber",
-    img: "/assets/images/fruits.jpg",
+    img: fruitsImg,
     sample: "Berry & Kiwi Antioxidant Cup (110 kcal • High Fiber)",
   },
   {
@@ -130,7 +137,7 @@ export const CATEGORIES = [
     title: "Protein",
     sub: "Build stronger you",
     tag: "42g Protein",
-    img: "/assets/images/protein.jpg",
+    img: proteinImg,
     sample: "Chicken & Soft-Boiled Egg Plate (380 kcal • 42g Protein)",
   },
 ];
