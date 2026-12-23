@@ -1,7 +1,7 @@
 import { BrandLogo, Icon } from "./Icons";
 import { NAV_ITEMS } from "../data/dashboardData";
 
-export function Navbar({ activeNav, onSelectNav, onOpenModal, onOpenAuth, user, onLogout }) {
+export function Navbar({ activeNav, onSelectNav, onOpenModal, onOpenAuth, onOpenMainDashboard, user, onLogout }) {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
@@ -35,7 +35,9 @@ export function Navbar({ activeNav, onSelectNav, onOpenModal, onOpenAuth, user, 
           </button>
           {user ? (
             <>
-              <div
+              <button
+                type="button"
+                onClick={onOpenMainDashboard}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -47,13 +49,16 @@ export function Navbar({ activeNav, onSelectNav, onOpenModal, onOpenAuth, user, 
                   fontSize: "0.86rem",
                   fontWeight: 700,
                   color: "#15803d",
+                  cursor: "pointer",
+                  fontFamily: "inherit",
                 }}
+                title="Go to Main Dashboard"
               >
                 <span className="phone-avatar" style={{ width: 26, height: 26, fontSize: "0.7rem" }}>
                   {user.name.charAt(0).toUpperCase()}
                 </span>
-                <span>{user.name}</span>
-              </div>
+                <span>Dashboard</span>
+              </button>
               <button className="btn btn-outline" onClick={onLogout}>
                 Logout
               </button>

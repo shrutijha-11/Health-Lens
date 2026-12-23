@@ -8,12 +8,14 @@ import { CategoriesSection } from "./components/CategoriesSection";
 import { CtaBanner } from "./components/CtaBanner";
 import { DashboardModal } from "./components/DashboardModal";
 import { LoginPage } from "./components/LoginPage";
+import { MainDashboard } from "./components/MainDashboard";
 import { NAV_ITEMS } from "./data/dashboardData";
 
 function getInitialAuthFromHash() {
   const hash = window.location.hash.toLowerCase();
   if (hash === "#login") return { view: "login", mode: "login" };
   if (hash === "#signup") return { view: "login", mode: "signup" };
+  if (hash === "#dashboard") return { view: "main-dashboard", mode: "login" };
   return { view: "dashboard", mode: "login" };
 }
 
@@ -94,6 +96,10 @@ export default function App() {
     setWaterCups((prev) => (prev >= 8 ? 6 : prev + 1));
   };
 
+  const handleWaterDecrement = () => {
+    setWaterCups((prev) => (prev <= 0 ? 0 : prev - 1));
+  };
+
   const handleOpenAuth = (mode = "login") => {
     setModal(null);
     setAuthMode(mode);
@@ -104,16 +110,22 @@ export default function App() {
 
   const handleBackToDashboard = () => {
     setCurrentView("dashboard");
-    if (window.location.hash === "#login" || window.location.hash === "#signup") {
+    if (window.location.hash === "#login" || window.location.hash === "#signup" || window.location.hash === "#dashboard") {
       window.history.pushState(null, "", "#home");
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const handleOpenMainDashboard = () => {
+    setCurrentView("main-dashboard");
+    window.history.pushState(null, "", "#dashboard");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleLoginSuccess = (loggedInUser) => {
     setUser(loggedInUser);
-    setCurrentView("dashboard");
-    window.history.pushState(null, "", "#home");
+    setCurrentView("main-dashboard");
+    window.history.pushState(null, "", "#dashboard");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -121,6 +133,28 @@ export default function App() {
     setUser(null);
     handleOpenAuth("login");
   };
+
+  if (currentView === "main-dashboard") {
+    return (
+      <>
+        <MainDashboard
+          user={user}
+          waterCups={waterCups}
+          onWaterIncrement={handleWaterIncrement}
+          onWaterDecrement={handleWaterDecrement}
+          onLogout={handleLogout}
+          onGoLanding={handleBackToDashboard}
+          onOpenModal={setModal}
+        />
+        <DashboardModal
+          modal={modal}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onClose={() => setModal(null)}
+        />
+      </>
+    );
+  }
 
   if (currentView === "login") {
     return (
@@ -146,6 +180,7 @@ export default function App() {
         onSelectNav={setActiveNav}
         onOpenModal={setModal}
         onOpenAuth={handleOpenAuth}
+        onOpenMainDashboard={handleOpenMainDashboard}
         user={user}
         onLogout={handleLogout}
       />
