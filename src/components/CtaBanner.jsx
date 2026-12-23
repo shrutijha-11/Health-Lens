@@ -1,6 +1,6 @@
 import { Icon } from "./Icons";
 
-export function CtaBanner({ onOpenModal }) {
+export function CtaBanner({ onOpenAuth }) {
   return (
     <section id="about" className="cta-banner-wrap">
       <div className="container">
@@ -36,7 +36,7 @@ export function CtaBanner({ onOpenModal }) {
 
           <button
             className="btn btn-white"
-            onClick={() => onOpenModal({ type: "auth", mode: "Get Started Free" })}
+            onClick={() => onOpenAuth("signup")}
           >
             Get Started Free <Icon name="arrow" size={16} />
           </button>

@@ -1,0 +1,869 @@
+/* Login Page — Matches HealthLens Dashboard Design & Login page.jpeg */
+
+@keyframes loginPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loginCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loginWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(16deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(14deg);
+  }
+  60% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loginBlobFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -16px, 0) scale(1.04);
+  }
+}
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(187, 247, 208, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(187, 247, 208, 0.65) 0%, transparent 45%),
+    linear-gradient(135deg, #f3fcf6 0%, #ffffff 48%, #ebf9f0 100%);
+  overflow: hidden;
+  padding-bottom: 40px;
+  animation: loginPageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-bg-blobs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.login-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: loginBlobFloat 11s ease-in-out infinite;
+}
+
+.login-blob-1 {
+  width: 520px;
+  height: 520px;
+  top: -160px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(167, 243, 208, 0.36) 0%, rgba(220, 252, 231, 0.08) 70%);
+}
+
+.login-blob-2 {
+  width: 620px;
+  height: 620px;
+  bottom: -220px;
+  right: -140px;
+  background: radial-gradient(circle, rgba(134, 239, 172, 0.35) 0%, rgba(220, 252, 231, 0.06) 72%);
+  animation-delay: 2.5s;
+}
+
+.login-blob-3 {
+  width: 340px;
+  height: 340px;
+  top: 24%;
+  left: 34%;
+  background: radial-gradient(circle, rgba(220, 252, 231, 0.65) 0%, transparent 72%);
+  animation-delay: 1.2s;
+}
+
+/* Header */
+.login-header {
+  position: relative;
+  z-index: 10;
+  padding: 20px 0 8px;
+}
+
+.login-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.login-brand-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.2s ease;
+}
+
+.login-brand-btn:hover {
+  transform: translateY(-1px);
+}
+
+.login-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--slate-900);
+}
+
+.login-brand-sub {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--slate-500);
+  padding-left: 2px;
+}
+
+.login-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-header-hint {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--slate-500);
+}
+
+.login-header-cta {
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  border-color: #bbf7d0;
+  color: var(--green-700);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px -4px rgba(22, 163, 74, 0.14);
+}
+
+.login-header-cta:hover {
+  background: var(--green-50);
+  border-color: var(--green-600);
+  transform: translateY(-1px);
+}
+
+/* Main Grid */
+.login-main {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1.24fr 0.92fr;
+  align-items: center;
+  gap: 44px;
+  padding-top: 12px;
+}
+
+/* Left Column */
+.login-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-visual {
+  position: relative;
+  min-height: 445px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Crisp Unblurred Food Spread */
+.login-food-left {
+  position: absolute;
+  left: -10px;
+  bottom: 0;
+  width: 245px;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.14));
+  animation: eatSmartReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.login-food-right {
+  position: absolute;
+  right: 18px;
+  bottom: -4px;
+  width: 215px;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.14));
+  animation: eatSmartReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+/* Tilted Phone */
+.login-phone-wrapper {
+  position: relative;
+  z-index: 4;
+  transform: rotate(5deg);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: eatSmartReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-phone-wrapper:hover {
+  transform: rotate(2deg) translateY(-6px);
+}
+
+.login-phone-frame {
+  width: 256px;
+  border-radius: 38px;
+  padding: 10px;
+}
+
+.login-phone-screen {
+  border-radius: 29px;
+  padding: 10px 12px 13px;
+}
+
+.login-phone-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--slate-900);
+  margin-bottom: 8px;
+}
+
+.login-phone-nutrition {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 9px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.login-phone-nutrition-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.login-phone-nutrition-head span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.login-phone-nutrition-head button {
+  background: none;
+  border: none;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--green-600);
+  cursor: pointer;
+}
+
+.login-ring-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 8px;
+}
+
+.login-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.login-ring-center strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  line-height: 1.1;
+}
+
+.login-ring-center span {
+  font-size: 0.54rem;
+  color: var(--slate-500);
+  font-weight: 600;
+}
+
+.login-phone-macros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.login-macro-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.macro-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.login-macro-pill small {
+  display: block;
+  font-size: 0.5rem;
+  color: var(--slate-500);
+  line-height: 1.1;
+}
+
+.login-macro-pill strong {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.login-meal-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Floating Cards on Login Showcase */
+.login-float-card {
+  position: absolute;
+  z-index: 6;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 10px 12px;
+  box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.14);
+  width: 156px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.login-float-card:hover {
+  animation-play-state: paused;
+  transform: translateY(-5px) scale(1.03);
+}
+
+.login-float-calories {
+  top: 24px;
+  left: 44px;
+  animation: floatCardA 4.4s ease-in-out infinite;
+}
+
+.login-float-protein {
+  top: 132px;
+  left: 20px;
+  animation: floatCardB 5s ease-in-out infinite 0.5s;
+}
+
+.login-float-water {
+  top: 236px;
+  left: 8px;
+  animation: floatCardA 4.7s ease-in-out infinite 0.9s;
+}
+
+.login-float-health {
+  top: 52px;
+  right: 12px;
+  animation: floatCardB 4.6s ease-in-out infinite 0.3s;
+}
+
+.login-float-streak {
+  top: 162px;
+  right: 4px;
+  animation: floatCardA 5.2s ease-in-out infinite 0.7s;
+}
+
+.login-handwritten-note {
+  position: absolute;
+  right: 14px;
+  top: 258px;
+  z-index: 6;
+  font-family: 'Caveat', cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--green-600);
+  transform: rotate(-6deg);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Left Bottom Copy */
+.login-copy {
+  position: relative;
+  z-index: 5;
+  padding-left: 8px;
+}
+
+.login-headline {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.login-headline-dark {
+  display: block;
+  color: var(--slate-900);
+  animation: eatSmartReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-headline-accent {
+  display: inline-block;
+  background: linear-gradient(100deg, #15803d 0%, #16a34a 35%, #22c55e 52%, #0d9488 68%, #15803d 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    eatSmartReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both,
+    eatSmartShimmer 4.5s ease-in-out 1s infinite;
+}
+
+.login-subtitle {
+  font-size: 0.94rem;
+  color: var(--slate-700);
+  max-width: 540px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.login-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+
+.login-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  line-height: 1.25;
+}
+
+.login-trust-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(220, 252, 231, 0.9);
+  border: 1px solid rgba(187, 247, 208, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.12);
+}
+
+/* Right Auth Card */
+.login-right {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 452px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  padding: 38px 36px 32px;
+  box-shadow:
+    0 28px 64px -18px rgba(15, 23, 42, 0.14),
+    0 6px 18px -6px rgba(22, 163, 74, 0.08);
+  animation: loginCardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.login-card-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.login-card-header h2 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--slate-900);
+  margin-bottom: 6px;
+}
+
+.login-wave-emoji {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: loginWave 2.2s ease-in-out 0.6s infinite;
+}
+
+.login-card-header p {
+  font-size: 0.94rem;
+  color: var(--slate-500);
+  font-weight: 500;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-field-enter {
+  animation: eatSmartReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-field label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin-bottom: 7px;
+}
+
+.login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--slate-500);
+  display: inline-flex;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.login-input-wrap input {
+  width: 100%;
+  padding: 13px 42px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--slate-900);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-input-wrap input::placeholder {
+  color: #94a3b8;
+}
+
+.login-input-wrap input:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.14);
+}
+
+.login-input-wrap:focus-within .login-input-icon {
+  color: var(--green-600);
+}
+
+.login-eye-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--slate-500);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.login-eye-btn:hover {
+  color: var(--slate-900);
+  background: #f1f5f9;
+}
+
+.login-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.login-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.login-checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.login-checkbox input:checked + .login-checkbox-box {
+  background: var(--green-600);
+  border-color: var(--green-600);
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+}
+
+.login-forgot-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green-600);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.login-forgot-btn:hover {
+  color: var(--green-700);
+  text-decoration: underline;
+}
+
+.login-status-toast {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  animation: eatSmartReveal 0.25s ease both;
+}
+
+.login-submit-btn {
+  width: 100%;
+  border-radius: 999px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.login-submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.82;
+  cursor: wait;
+}
+
+.login-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: loginSpin 0.7s linear infinite;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 18px;
+  color: var(--slate-500);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.login-google-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-google-btn:hover:not(:disabled) {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.14);
+}
+
+.login-card-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--slate-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.login-switch-link {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--green-600);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.login-switch-link:hover {
+  color: var(--green-700);
+  transform: translateX(2px);
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .login-main {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .login-left {
+    order: 2;
+  }
+  .login-right {
+    order: 1;
+  }
+  .login-copy {
+    text-align: center;
+    padding-left: 0;
+  }
+  .login-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .login-trust-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .login-header-hint {
+    display: none;
+  }
+  .login-card {
+    padding: 28px 22px 24px;
+  }
+  .login-visual {
+    min-height: 410px;
+  }
+  .login-float-card {
+    width: 136px;
+    padding: 8px 10px;
+  }
+  .login-float-calories {
+    left: 4px;
+  }
+  .login-float-protein {
+    left: 0;
+  }
+  .login-float-water {
+    left: 0;
+  }
+  .login-float-health,
+  .login-float-streak {
+    right: 0;
+  }
+  .login-food-left {
+    width: 165px;
+  }
+  .login-food-right {
+    width: 150px;
+    right: 0;
+  }
+  .login-handwritten-note {
+    display: none;
+  }
+}

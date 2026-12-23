@@ -13,6 +13,8 @@ export function HeroSection({
   phoneTab,
   onPhoneTabChange,
   onOpenModal,
+  onOpenAuth,
+  user,
 }) {
   return (
     <section id="home" className="hero-section">
@@ -31,7 +33,7 @@ export function HeroSection({
           <div className="hero-ctas">
             <button
               className="btn btn-primary btn-pill"
-              onClick={() => onOpenModal({ type: "auth", mode: "Start Your Health Journey" })}
+              onClick={() => (user ? onOpenModal({ type: "search" }) : onOpenAuth("signup"))}
             >
               Start Your Health Journey <Icon name="arrow" size={18} />
             </button>

@@ -1,7 +1,7 @@
 import { BrandLogo, Icon } from "./Icons";
 import { NAV_ITEMS } from "../data/dashboardData";
 
-export function Navbar({ activeNav, onSelectNav, onOpenModal }) {
+export function Navbar({ activeNav, onSelectNav, onOpenModal, onOpenAuth, user, onLogout }) {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
@@ -33,18 +33,47 @@ export function Navbar({ activeNav, onSelectNav, onOpenModal }) {
           >
             <Icon name="search" size={19} />
           </button>
-          <button
-            className="btn btn-outline"
-            onClick={() => onOpenModal({ type: "auth", mode: "Login" })}
-          >
-            Login
-          </button>
-          <button
-            className="btn btn-primary"
-            onClick={() => onOpenModal({ type: "auth", mode: "Get Started" })}
-          >
-            Get Started <Icon name="arrow" size={16} />
-          </button>
+          {user ? (
+            <>
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "6px 12px 6px 6px",
+                  borderRadius: 999,
+                  background: "#f0fdf4",
+                  border: "1px solid #bbf7d0",
+                  fontSize: "0.86rem",
+                  fontWeight: 700,
+                  color: "#15803d",
+                }}
+              >
+                <span className="phone-avatar" style={{ width: 26, height: 26, fontSize: "0.7rem" }}>
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                <span>{user.name}</span>
+              </div>
+              <button className="btn btn-outline" onClick={onLogout}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                className="btn btn-outline"
+                onClick={() => onOpenAuth("login")}
+              >
+                Login
+              </button>
+              <button
+                className="btn btn-primary"
+                onClick={() => onOpenAuth("signup")}
+              >
+                Get Started <Icon name="arrow" size={16} />
+              </button>
+            </>
+          )}
         </div>
       </div>
     </header>
