@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { BrandLogo, Icon } from "./Icons";
 import { FlyingLeaves } from "./FlyingLeaves";
+import { MealPlanPage } from "./dashboard/MealPlanPage";
+import { MyNutritionPage } from "./dashboard/MyNutritionPage";
+import { ExploreFoodsPage } from "./dashboard/ExploreFoodsPage";
+import { ProgressPage } from "./dashboard/ProgressPage";
+import { GoalsPage } from "./dashboard/GoalsPage";
+import { FavoritesPage } from "./dashboard/FavoritesPage";
+import { ScanFoodPage } from "./dashboard/ScanFoodPage";
 import breakfastImg from "../../assets/images/breakfast.jpg";
 import lunchImg from "../../assets/images/lunch.jpg";
 import dinnerImg from "../../assets/images/dinner.jpg";
@@ -14,6 +21,7 @@ const SIDEBAR_ITEMS = [
   { id: "meals", label: "Meal Plan", icon: "utensils" },
   { id: "nutrition", label: "My Nutrition", icon: "leaf" },
   { id: "explore", label: "Explore Foods", icon: "search" },
+  { id: "scan", label: "Scan Food", icon: "scanner" },
   { id: "progress", label: "Progress", icon: "trend" },
   { id: "goals", label: "Goals", icon: "target" },
   { id: "favorites", label: "Favorites", icon: "heart" },
@@ -118,6 +126,14 @@ export function MainDashboard({
 }) {
   const [activeSidebar, setActiveSidebar] = useState("overview");
   const [meals, setMeals] = useState(INITIAL_MEALS);
+  const [favorites, setFavorites] = useState(["f1", "f2", "f3", "f5"]);
+  const [goals, setGoals] = useState({
+    primary: "Healthy Lifestyle",
+    calories: 2000,
+    protein: 100,
+    water: 8,
+    exerciseDays: 5,
+  });
   const [searchText, setSearchText] = useState("");
   const [toast, setToast] = useState("");
 
@@ -128,11 +144,11 @@ export function MainDashboard({
   const totalCarbs = loggedMeals.reduce((sum, m) => sum + m.carbs, 0);
   const totalFats = loggedMeals.reduce((sum, m) => sum + m.fats, 0);
 
-  const kcalGoal = 2000;
-  const proteinGoal = 100;
+  const kcalGoal = goals.calories;
+  const proteinGoal = goals.protein;
   const kcalPct = Math.min(100, Math.round((totalKcal / kcalGoal) * 100));
   const proteinPct = Math.min(100, Math.round((totalProtein / proteinGoal) * 100));
-  const waterPct = Math.min(100, Math.round((waterCups / 8) * 100));
+  const waterPct = Math.min(100, Math.round((waterCups / goals.water) * 100));
   const healthScore = Math.min(98, 72 + Math.round((kcalPct * 0.12) + (proteinPct * 0.1) + (waterCups * 0.8)));
 
   const ringCircumference = 251.2;
@@ -154,7 +170,36 @@ export function MainDashboard({
     );
   };
 
-  const addRecommendedMeal = (item) => {
+  const toggleFavorite = (foodId) => {
+    setFavorites((prev) => {
+      const exists = prev.includes(foodId);
+      showToast(exists ? "Removed from Favorites" : "Saved to Favorites ❤️");
+      return exists ? prev.filter((id) => id !== foodId) : [...prev, foodId];
+    });
+  };
+
+  const addRecommendedMeal = (item, replaceId = null) => {
+    if (replaceId) {
+      setMeals((prev) =>
+        prev.map((m) =>
+          m.id === replaceId
+            ? {
+                ...m,
+                name: item.name,
+                kcal: item.kcal,
+                protein: item.protein,
+                carbs: item.carbs,
+                fats: item.fats,
+                tag: item.tag,
+                img: item.img,
+              }
+            : m
+        )
+      );
+      showToast(`Swapped meal to "${item.name}"`);
+      return;
+    }
+
     const exists = meals.some((m) => m.name === item.name);
     if (exists) {
       showToast(`"${item.name}" is already in today's plan`);
@@ -164,7 +209,7 @@ export function MainDashboard({
       ...prev,
       {
         id: `rec-${Date.now()}`,
-        slot: "Extra",
+        slot: item.category || "Extra",
         time: "Just now",
         name: item.name,
         kcal: item.kcal,
@@ -219,6 +264,19 @@ export function MainDashboard({
 
             <button
               type="button"
+              className={`md-icon-pill ${activeSidebar === "scan" ? "active" : ""}`}
+              onClick={() => {
+                setActiveSidebar("scan");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              title="Scan Your Food"
+              aria-label="Scan Your Food"
+            >
+              <Icon name="scanner" size={18} color="#16a34a" />
+            </button>
+
+            <button
+              type="button"
               className="md-icon-pill"
               onClick={() => onOpenModal({ type: "search" })}
               title="Nutrition Explorer"
@@ -250,7 +308,7 @@ export function MainDashboard({
                 className={`md-nav-item ${activeSidebar === item.id ? "active" : ""}`}
                 onClick={() => {
                   setActiveSidebar(item.id);
-                  if (item.id === "explore") onOpenModal({ type: "search" });
+                  window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
               >
                 <span className="md-nav-icon">
@@ -279,7 +337,55 @@ export function MainDashboard({
         <main className="md-main">
           {toast && <div className="md-toast">{toast}</div>}
 
-          {/* Greeting Banner */}
+          {activeSidebar === "meals" ? (
+            <MealPlanPage
+              meals={meals}
+              onToggleMeal={toggleMealLogged}
+              onAddFood={addRecommendedMeal}
+              goals={goals}
+              waterCups={waterCups}
+              onWaterIncrement={onWaterIncrement}
+              showToast={showToast}
+            />
+          ) : activeSidebar === "nutrition" ? (
+            <MyNutritionPage
+              meals={meals}
+              goals={goals}
+              waterCups={waterCups}
+              onToggleMeal={toggleMealLogged}
+            />
+          ) : activeSidebar === "explore" ? (
+            <ExploreFoodsPage
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+              onAddFood={addRecommendedMeal}
+              globalSearch={searchText}
+            />
+          ) : activeSidebar === "scan" ? (
+            <ScanFoodPage
+              onAddFood={addRecommendedMeal}
+              showToast={showToast}
+            />
+          ) : activeSidebar === "progress" ? (
+            <ProgressPage waterCups={waterCups} />
+          ) : activeSidebar === "goals" ? (
+            <GoalsPage
+              goals={goals}
+              onUpdateGoals={setGoals}
+              meals={meals}
+              waterCups={waterCups}
+              showToast={showToast}
+            />
+          ) : activeSidebar === "favorites" ? (
+            <FavoritesPage
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+              onAddFood={addRecommendedMeal}
+              onGoExplore={() => setActiveSidebar("explore")}
+            />
+          ) : (
+            <>
+              {/* Greeting Banner */}
           <section className="md-hero-banner">
             <div className="md-hero-copy">
               <div className="eyebrow" style={{ marginBottom: 6 }}>
@@ -298,7 +404,7 @@ export function MainDashboard({
                 <button
                   type="button"
                   className="btn btn-primary btn-pill"
-                  onClick={() => onOpenModal({ type: "search" })}
+                  onClick={() => setActiveSidebar("explore")}
                 >
                   + Explore &amp; Log Food <Icon name="arrow" size={16} />
                 </button>
@@ -611,6 +717,8 @@ export function MainDashboard({
               </div>
             </div>
           </section>
+            </>
+          )}
         </main>
       </div>
     </div>

@@ -1469,3 +1469,82 @@ body {
     height: 170px;
   }
 }
+
+@media (max-width: 540px) {
+  .container {
+    padding: 0 16px;
+  }
+  .navbar-inner {
+    height: 64px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 1.12rem;
+    gap: 7px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .nav-actions .btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .hero-section {
+    padding: 28px 0 44px;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-visual {
+    min-height: 410px;
+  }
+  .phone-frame {
+    width: 238px;
+    border-radius: 34px;
+    padding: 9px;
+  }
+  .phone-screen {
+    border-radius: 26px;
+    padding: 10px 11px 13px;
+  }
+  .float-card {
+    width: 124px;
+    padding: 8px 9px;
+    border-radius: 13px;
+  }
+  .float-calories {
+    top: 16px;
+    left: 2px;
+  }
+  .float-protein {
+    top: 145px;
+    left: 0;
+  }
+  .float-health {
+    top: 24px;
+    right: 2px;
+  }
+  .float-hydration {
+    top: 165px;
+    right: 0;
+  }
+  .float-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .handwritten-note {
+    display: none;
+  }
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+}
